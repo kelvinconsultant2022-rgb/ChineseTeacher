@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học tiếng Trung</title>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🀄 Học tiếng Trung</h1>
+    <div class="row"><span class="mute" id="stats"></span><button id="openSet">⚙️ Cài đặt</button></div>
+  </header>
+  <div class="tabs" id="skills"></div>
+  <div class="tabs sub" id="modes"></div>
+  <div id="view"></div>
+  <div class="mute" id="support" style="margin-top:14px"></div>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h3 style="margin-top:0">Cài đặt</h3>
+    <label>Qwen API key (chỉ lưu trong trình duyệt của bạn)</label>
+    <input id="s_key" type="password" placeholder="sk-...">
+    <label>Base URL</label>
+    <select id="s_base">
+      <option value="https://dashscope-intl.aliyuncs.com/compatible-mode/v1">Quốc tế (gọi trực tiếp)</option>
+      <option value="https://dashscope.aliyuncs.com/compatible-mode/v1">Trung Quốc (gọi trực tiếp)</option>
+      <option value="/qwen-intl/compatible-mode/v1">Proxy dev (quốc tế) — chỉ khi chạy npm run dev</option>
+      <option value="/qwen-cn/compatible-mode/v1">Proxy dev (Trung Quốc) — chỉ khi chạy npm run dev</option>
+    </select>
+    <label>Model</label>
+    <input id="s_model" placeholder="qwen-plus">
+    <label>Tốc độ đọc mặc định: <span id="s_rate_v"></span></label>
+    <input id="s_rate" type="range" min="0.5" max="1.2" step="0.05">
+    <label><input id="s_py" type="checkbox" style="width:auto"> Hiện pinyin</label>
+    <label><input id="s_vi" type="checkbox" style="width:auto"> Hiện nghĩa tiếng Việt</label>
+    <div class="row" style="margin-top:14px"><button value="ok" class="primary" id="saveSet">Lưu</button><button value="cancel">Đóng</button></div>
+  </form>
+</dialog>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "hoc-tieng-trung",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ứng dụng web cá nhân để luyện tiếng Trung, giai đoạn 1: luyện nói",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

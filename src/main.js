@@ -1,6 +1,7 @@
 import './styles.css';
 import { $ } from './lib/dom.js';
 import { state, saveSettings } from './lib/store.js';
+import { currentRate } from './lib/speed.js';
 import { SR, stopListening } from './lib/speech.js';
 import * as chat from './modes/chat.js';
 import * as shadow from './modes/shadow.js';
@@ -40,7 +41,8 @@ function renderStats() {
   const { chat: nChat, shadow: sc, tone: t } = state.stats;
   const recent = sc.slice(-20);
   const avg = recent.length ? Math.round(recent.reduce((a, b) => a + b, 0) / recent.length) : '–';
-  $('#stats').textContent = `Hội thoại: ${nChat} · Shadowing TB: ${avg} · Thanh điệu: ${t.ok}/${t.total}`;
+  const mode = state.settings.autoSpeed ? 'tự động' : 'thủ công';
+  $('#stats').textContent = `Hội thoại: ${nChat} · Shadowing TB: ${avg} · Thanh điệu: ${t.ok}/${t.total} · Tốc độ ${mode}: ${currentRate()}×`;
 }
 
 function render() {
@@ -74,18 +76,22 @@ $('#openSet').onclick = () => {
   $('#s_key').value = s.key;
   $('#s_base').value = s.base;
   $('#s_model').value = s.model;
+  $('#s_auto').checked = s.autoSpeed;
   $('#s_rate').value = s.rate;
+  $('#s_rate').disabled = s.autoSpeed;
   $('#s_rate_v').textContent = s.rate;
   $('#s_py').checked = s.py;
   $('#s_vi').checked = s.vi;
   dlg.showModal();
 };
+$('#s_auto').onchange = (e) => ($('#s_rate').disabled = e.target.checked);
 $('#s_rate').oninput = (e) => ($('#s_rate_v').textContent = e.target.value);
 $('#saveSet').onclick = () => {
   saveSettings({
     key: $('#s_key').value.trim(),
     base: $('#s_base').value,
     model: $('#s_model').value.trim() || 'qwen-plus',
+    autoSpeed: $('#s_auto').checked,
     rate: +$('#s_rate').value,
     py: $('#s_py').checked,
     vi: $('#s_vi').checked,

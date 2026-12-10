@@ -33,3 +33,17 @@ input,select,textarea{background:var(--card);border:1px solid var(--line);border
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);width:min(520px,94vw)}
 label{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .err{color:var(--bad);font-size:14px;margin-top:8px;white-space:pre-wrap}
+.hz2{font-size:22px;letter-spacing:2px;margin:4px 0}
+.teacher{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:14px;max-width:94%}
+.teacher .practice{margin-top:8px}
+.presult{margin-top:8px}
+.words{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.word{padding:6px 8px;border-radius:8px;background:var(--soft);font-size:14px}
+.word b{font-size:17px}
+.sug{margin-top:8px;padding:8px;border-radius:8px;border:1px dashed var(--line)}
+.lvl{display:flex;gap:6px;flex-wrap:wrap}
+.lvl button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok)}
+button.sm{padding:3px 9px;font-size:14px}
+input:disabled{opacity:.5}

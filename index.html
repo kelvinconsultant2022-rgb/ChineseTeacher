@@ -31,7 +31,8 @@
     </select>
     <label>Model</label>
     <input id="s_model" placeholder="qwen-plus">
-    <label>Tốc độ đọc mặc định: <span id="s_rate_v"></span></label>
+    <label><input id="s_auto" type="checkbox" style="width:auto"> Tự điều chỉnh tốc độ theo kết quả luyện (bắt đầu chậm, tăng dần)</label>
+    <label>Tốc độ thủ công: <span id="s_rate_v"></span></label>
     <input id="s_rate" type="range" min="0.5" max="1.2" step="0.05">
     <label><input id="s_py" type="checkbox" style="width:auto"> Hiện pinyin</label>
     <label><input id="s_vi" type="checkbox" style="width:auto"> Hiện nghĩa tiếng Việt</label>

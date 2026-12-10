@@ -6,11 +6,24 @@
   "description": "Ứng dụng web cá nhân để luyện tiếng Trung, giai đoạn 1: luyện nói",
   "scripts": {
     "dev": "vite",
+    "dev:server": "node --disable-warning=ExperimentalWarning --watch server/index.js",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "user:add": "node --disable-warning=ExperimentalWarning server/cli.js add-user",
+    "user:passwd": "node --disable-warning=ExperimentalWarning server/cli.js set-password",
+    "user:list": "node --disable-warning=ExperimentalWarning server/cli.js list-users",
+    "test": "node --disable-warning=ExperimentalWarning --test"
   },
   "devDependencies": {
     "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }

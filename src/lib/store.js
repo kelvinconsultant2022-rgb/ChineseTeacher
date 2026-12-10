@@ -1,9 +1,7 @@
 import { load, save } from './storage.js';
 
+// Lưu ý: API key KHÔNG nằm ở đây. Key được lưu mã hoá trên máy chủ.
 export const DEFAULT_SETTINGS = {
-  key: '',
-  base: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
-  model: 'qwen-plus',
   autoSpeed: true, // tự điều chỉnh tốc độ theo kết quả luyện tập
   rate: 0.9, // tốc độ thủ công (khi tắt autoSpeed)
   py: true,
@@ -19,9 +17,16 @@ export const DEFAULT_STATS = {
   best: {}, // điểm cao nhất theo từng câu mẫu
 };
 
+// Phiên bản cũ từng lưu API key trong trình duyệt: xoá đi để không còn key nào nằm ở máy khách.
+const savedSettings = load('zh_settings', {});
+const hadLegacyKey = ['key', 'base', 'model'].some((k) => k in savedSettings);
+for (const k of ['key', 'base', 'model']) delete savedSettings[k];
+if (hadLegacyKey) save('zh_settings', savedSettings);
+
 export const state = {
-  settings: { ...DEFAULT_SETTINGS, ...load('zh_settings', {}) },
+  settings: { ...DEFAULT_SETTINGS, ...savedSettings },
   stats: { ...DEFAULT_STATS, ...load('zh_stats', {}) },
+  account: null, // {username, hasKey, keyHint, region, model} do máy chủ trả về
 };
 
 // Mutate tại chỗ để các module giữ tham chiếu `state.settings` luôn mới.

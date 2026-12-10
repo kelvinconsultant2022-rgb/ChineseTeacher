@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>Học tiếng Trung</title>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="auth" hidden></div>
+
+<div class="wrap" id="app" hidden>
   <header>
     <h1>🀄 Học tiếng Trung</h1>
     <div class="row"><span class="mute" id="stats"></span><button id="openSet">⚙️ Cài đặt</button></div>
@@ -18,25 +21,44 @@
 </div>
 
 <dialog id="dlg">
-  <form method="dialog">
+  <form id="setForm">
     <h3 style="margin-top:0">Cài đặt</h3>
-    <label>Qwen API key (chỉ lưu trong trình duyệt của bạn)</label>
-    <input id="s_key" type="password" placeholder="sk-...">
-    <label>Base URL</label>
-    <select id="s_base">
-      <option value="https://dashscope-intl.aliyuncs.com/compatible-mode/v1">Quốc tế (gọi trực tiếp)</option>
-      <option value="https://dashscope.aliyuncs.com/compatible-mode/v1">Trung Quốc (gọi trực tiếp)</option>
-      <option value="/qwen-intl/compatible-mode/v1">Proxy dev (quốc tế) — chỉ khi chạy npm run dev</option>
-      <option value="/qwen-cn/compatible-mode/v1">Proxy dev (Trung Quốc) — chỉ khi chạy npm run dev</option>
+    <div class="mute" id="set_hint"></div>
+    <div class="mute" id="acct"></div>
+
+    <label for="s_key">Qwen API key</label>
+    <div class="mute" id="keystate"></div>
+    <input id="s_key" type="password" autocomplete="off" spellcheck="false" placeholder="Dán API key vào đây (để trống nếu giữ nguyên)">
+    <div class="mute">Key được mã hoá và lưu trên máy chủ, không lưu trong trình duyệt. Chỉ cần nhập một lần.</div>
+    <label for="s_region">Vùng Qwen</label>
+    <select id="s_region">
+      <option value="intl">Quốc tế (dashscope-intl)</option>
+      <option value="cn">Trung Quốc (dashscope)</option>
     </select>
-    <label>Model</label>
+    <label for="s_model">Model</label>
     <input id="s_model" placeholder="qwen-plus">
+
     <label><input id="s_auto" type="checkbox" style="width:auto"> Tự điều chỉnh tốc độ theo kết quả luyện (bắt đầu chậm, tăng dần)</label>
     <label>Tốc độ thủ công: <span id="s_rate_v"></span></label>
     <input id="s_rate" type="range" min="0.5" max="1.2" step="0.05">
     <label><input id="s_py" type="checkbox" style="width:auto"> Hiện pinyin</label>
     <label><input id="s_vi" type="checkbox" style="width:auto"> Hiện nghĩa tiếng Việt</label>
-    <div class="row" style="margin-top:14px"><button value="ok" class="primary" id="saveSet">Lưu</button><button value="cancel">Đóng</button></div>
+
+    <details style="margin-top:12px"><summary>Đổi mật khẩu</summary>
+      <label for="pw_cur">Mật khẩu hiện tại</label>
+      <input id="pw_cur" type="password" autocomplete="current-password">
+      <label for="pw_new">Mật khẩu mới (từ 10 ký tự)</label>
+      <input id="pw_new" type="password" autocomplete="new-password">
+      <div class="row" style="margin-top:8px"><button type="button" id="pwBtn">Đổi mật khẩu</button><span class="mute" id="pw_msg"></span></div>
+    </details>
+
+    <div class="err" id="set_err" role="alert"></div>
+    <div class="row" style="margin-top:14px">
+      <button type="submit" class="primary" id="saveSet">Lưu</button>
+      <button type="button" id="closeSet">Đóng</button>
+      <button type="button" id="delKey">Xoá API key</button>
+      <button type="button" id="logout">Đăng xuất</button>
+    </div>
   </form>
 </dialog>
 

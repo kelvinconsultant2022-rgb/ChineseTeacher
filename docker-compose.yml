@@ -1,0 +1,40 @@
+# Chạy: docker compose up -d --build
+# Cần file .env (xem .env.example). Caddy tự xin và gia hạn chứng chỉ HTTPS cho tên miền.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+    volumes:
+      - app-data:/data # chứa cơ sở dữ liệu (tài khoản, API key đã mã hoá)
+    expose:
+      - "8787" # chỉ mạng nội bộ của compose, không mở ra Internet
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+volumes:
+  app-data:
+  caddy-data:
+  caddy-config:

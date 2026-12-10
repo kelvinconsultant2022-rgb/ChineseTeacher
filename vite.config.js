@@ -1,22 +1,12 @@
 import { defineConfig } from 'vite';
 
-// BASE_PATH được CI đặt thành /<tên-repo>/ khi deploy lên GitHub Pages.
+// Khi chạy `npm run dev` (Vite) cùng `npm run dev:server` (Express, cổng 8787),
+// mọi lời gọi /api được chuyển tiếp sang server nên cookie phiên hoạt động như production.
 export default defineConfig({
-  base: process.env.BASE_PATH || './',
+  base: './',
   server: {
-    // Proxy khi chạy `npm run dev` để tránh lỗi CORS khi gọi Qwen từ trình duyệt.
-    // Trong Cài đặt chọn Base URL "Proxy dev (quốc tế)" hoặc "Proxy dev (Trung Quốc)".
     proxy: {
-      '/qwen-intl': {
-        target: 'https://dashscope-intl.aliyuncs.com',
-        changeOrigin: true,
-        rewrite: (p) => p.replace(/^\/qwen-intl/, ''),
-      },
-      '/qwen-cn': {
-        target: 'https://dashscope.aliyuncs.com',
-        changeOrigin: true,
-        rewrite: (p) => p.replace(/^\/qwen-cn/, ''),
-      },
+      '/api': 'http://127.0.0.1:8787',
     },
   },
 });

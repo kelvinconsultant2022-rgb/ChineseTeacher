@@ -325,3 +325,17 @@ test('băm mật khẩu scrypt', async () => {
   assert.ok(!(await verifyPassword('sai', h)));
   assert.notEqual(h, await hashPassword(PASSWORD));
 });
+
+test('loadConfig cắt khoảng trắng thừa trong biến môi trường', async () => {
+  const { loadConfig } = await import('../server/config.js');
+  const c = loadConfig({
+    NODE_ENV: 'production',
+    APP_ORIGIN: ' https://hoc.example.com/ ',
+    KEY_ENCRYPTION_SECRET: crypto.randomBytes(32).toString('base64') + ' ',
+    ALLOW_REGISTER: 'true ',
+    TRUST_PROXY: ' 1',
+  });
+  assert.deepEqual(c.allowedOrigins, ['https://hoc.example.com']);
+  assert.equal(c.allowRegister, true);
+  assert.equal(c.trustProxy, '1');
+});

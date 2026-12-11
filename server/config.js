@@ -5,7 +5,9 @@ import crypto from 'node:crypto';
 const DEV_ORIGINS = ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:8787', 'http://127.0.0.1:8787'];
 
 /** Đọc cấu hình từ biến môi trường và kiểm tra chặt khi chạy production. */
-export function loadConfig(env = process.env) {
+export function loadConfig(rawEnv = process.env) {
+  // Cắt khoảng trắng thừa (Coolify và một số bảng điều khiển giữ nguyên dấu cách khi dán giá trị).
+  const env = Object.fromEntries(Object.entries(rawEnv).map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v]));
   const production = env.NODE_ENV === 'production';
   const dataDir = path.resolve(env.DATA_DIR || 'data');
   const origin = (env.APP_ORIGIN || '').replace(/\/+$/, '');
